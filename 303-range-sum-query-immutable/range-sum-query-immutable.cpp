@@ -6,11 +6,8 @@ public:
     }
     
     int sumRange(int left, int right) {
-        int sum1 = 0;
-        for(int i = left; i<=right;i++){
-            sum1 += arr[i];
-        }
-        return sum1;
+        int sum = accumulate(arr.begin() + left, arr.begin() + right + 1, 0);
+        return sum;
     }
 };
 
