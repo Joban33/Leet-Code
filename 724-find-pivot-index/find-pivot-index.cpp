@@ -1,16 +1,24 @@
 class Solution {
 public:
     int pivotIndex(vector<int>& nums) {
-    int sum = accumulate(nums.begin(), nums.end(), 0);
-    int left = 0;
-    int r = -1;
-    for(int i = 0; i<nums.size();i++){
-        if(left == sum -(left+ nums[i])){
-            r = i;
-            break;
-        }
-        left += nums[i];
+    int totalSum = 0;
+    int leftSum = 0;
+
+    // Block 1: Calculate total sum
+    for(int i=0; i<nums.size(); i++){
+        totalSum += nums[i];
     }
-    return r;
+    // Block 2: Find pivot index
+    int pivot;
+    for(int i = 0; i<nums.size(); i++){
+        pivot = totalSum - leftSum - nums[i];
+        
+        if(pivot==leftSum){
+            return i;
+        }
+        leftSum += nums[i];
+
+    }
+    return -1;
 }
 };
