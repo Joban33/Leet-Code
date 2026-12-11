@@ -22,7 +22,9 @@ public:
         if (m.find(val) != m.end()) {
             count += m[val];
         }
-
+        if(m.find(prefixSum[j]) == m.end()){
+            m[prefixSum[j]] = 0;
+        }
         m[prefixSum[j]]++;
     }
 
